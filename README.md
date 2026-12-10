@@ -46,7 +46,7 @@ orchestrator ◀──reads the child's session .jsonl (handoff entry, last mess
 
 ## Requirements
 
-- pi ≥ 1.4 running **inside a Rex terminal** (`REX_SESSION` / `REX_BLOCK` set).
+- pi ≥ 1.4 running **inside a Rex terminal** (`REX_BLOCK` set; Rex ≥ 0.1.0-preview.23 no longer sets `REX_SESSION`, and it is not needed).
   Outside Rex the extension registers only the message renderers.
 - `zsh` as the login shell (the launcher is zsh).
 - `"app.suspend": []` in `~/.pi/agent/keybindings.json`. The child is its block's only

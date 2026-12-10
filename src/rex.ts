@@ -10,15 +10,18 @@ import { execFile, spawn } from "node:child_process";
 import { join } from "node:path";
 
 export interface RexEnv {
-  REX_SESSION?: string;
   REX_BLOCK?: string;
   REX_BIN_DIR?: string;
   REX_BIN?: string;
 }
 
-/** True when this process was started inside a Rex terminal. */
+/**
+ * True when this process was started inside a Rex terminal. REX_BLOCK is the marker:
+ * since Rex 0.1.0-preview.23 terminals no longer get REX_SESSION, and every call below
+ * targets a block (`-b`), so the session is never needed.
+ */
 export function insideRex(env: RexEnv = process.env): boolean {
-  return Boolean(env.REX_SESSION && env.REX_BLOCK);
+  return Boolean(env.REX_BLOCK);
 }
 
 /** The `rex` that matches the running server, falling back to PATH. */
